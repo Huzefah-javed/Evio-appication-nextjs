@@ -1,26 +1,122 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Play:wght@400;700&family=Story+Script&display=swap");
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+* {
+  font-family: "play", sans-serif;
+}
+.linearGrd {
+  @apply bg-gradient-to-r from-amber-400  to-amber-200;
+}
+.linearGrdRev {
+  @apply bg-gradient-to-r from-amber-200 to-amber-400;
+}
+.textLinearGrd {
+  @apply bg-gradient-to-r from-amber-400 to-amber-200 
+           bg-clip-text text-transparent;
+}
+.CardBg {
+  @apply bg-radial from-[#00274e] to-[#001F3F];
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+.myAnimatePulse {
+  animation: pulse 1.5s ease-in-out none infinite;
+  -webkit-animation: pulse 1.5s ease-in-out none infinite;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@keyframe pulse {
+  0% {
+    opacity: 0%;
+  }
+  100% {
+    opacity: 100%;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.myAnimateSkeletonLoader {
+  animation: skeleton 2s ease-in-out none infinite;
+  -webkit-animation: skeleton 2s ease-in-out none infinite;
+}
+
+@keyframe skeleton {
+  0% {
+    background-color: "#313131";
+  }
+  50% {
+    background-color: "#F5F5F5";
+  }
+  100% {
+    background-color: "#313131";
+  }
+}
+
+.borderAnimation {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 30px;
+  padding: 0;
+  background-color: #00274e;
+  overflow: hidden;
+  -webkit-border-radius: 30px;
+  -moz-border-radius: 30px;
+  -ms-border-radius: 30px;
+  -o-border-radius: 30px;
+}
+
+.borderAnimation::before {
+  content: "";
+  position: absolute;
+  top: -100%;
+  left: -100%;
+  width: 300%;
+  height: 300%;
+  padding: 40px;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    transparent 270deg,
+    #fbbf24 315deg,
+    #fbbf24 360deg
+  );
+  animation: spin 3s linear infinite;
+  transform-origin: center;
+  -webkit-animation: spin 3s linear infinite;
+}
+
+.borderAnimation::after {
+  content: "";
+  width: 99%;
+  height: 99%;
+  position: absolute;
+  border-radius: 30px;
+  background-color: #00274e;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 5;
+  -webkit-border-radius: 30px;
+  -moz-border-radius: 30px;
+  -ms-border-radius: 30px;
+  -o-border-radius: 30px;
+  -webkit-transform: translate(-50%, -50%);
+  -moz-transform: translate(-50%, -50%);
+  -ms-transform: translate(-50%, -50%);
+  -o-transform: translate(-50%, -50%);
+}
+
+@keyframes spin {
+  0% {
+    transform: translate(-50%, -50%) rotate(0deg);
+    -webkit-transform: translate(-50%, -50%) rotate(0deg);
+    -moz-transform: translate(-50%, -50%) rotate(0deg);
+    -ms-transform: translate(-50%, -50%) rotate(0deg);
+    -o-transform: translate(-50%, -50%) rotate(0deg);
+  }
+  100% {
+    transform: translate(-50%, -50%) rotate(360deg);
+    -webkit-transform: translate(-50%, -50%) rotate(360deg);
+    -moz-transform: translate(-50%, -50%) rotate(360deg);
+    -ms-transform: translate(-50%, -50%) rotate(360deg);
+    -o-transform: translate(-50%, -50%) rotate(360deg);
+  }
 }
